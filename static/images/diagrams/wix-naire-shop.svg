@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="名入れショップの流れ図">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#78859a"/>
+    </marker>
+    <style>
+      .jp { font-family: 'Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif; }
+      .mn { font-family: 'SFMono-Regular',Consolas,'Courier New',monospace; }
+      .box { fill:#fff; stroke:#0d1b2e; stroke-width:1.6; }
+      .box-a { fill:#fff; stroke:#bc3b1e; stroke-width:2.2; }
+      .lbl { font-size:20px; letter-spacing:.14em; fill:#78859a; }
+      .ttl { font-size:27px; font-weight:700; fill:#0d1b2e; }
+      .sub { font-size:18px; fill:#465468; }
+      .arw { stroke:#78859a; stroke-width:1.6; fill:none; marker-end:url(#ar); }
+    </style>
+  </defs>
+
+  <text class="mn lbl" x="50" y="80">FLOW — 選ぶ・名入れ・カート・確認して直す</text>
+  <line x1="50" y1="98" x2="1150" y2="98" stroke="#d7dde4"/>
+
+  <rect class="box" x="50" y="130" width="250" height="176" rx="3"/>
+  <text class="mn lbl" x="72" y="164" style="font-size:18px">01 標準機能</text>
+  <text class="jp ttl" x="72" y="204">選ぶ</text>
+  <text class="jp sub" x="72" y="240">木の種類 4 × 長さ 3</text>
+  <text class="jp sub" x="72" y="268">＝ 12通りの価格</text>
+
+  <path class="arw" d="M302 218 L326 218"/>
+
+  <rect class="box" x="330" y="130" width="250" height="176" rx="3"/>
+  <text class="mn lbl" x="352" y="164" style="font-size:18px">02 標準機能</text>
+  <text class="jp ttl" x="352" y="204">名入れ</text>
+  <text class="jp sub" x="352" y="240">一膳ずつの文字と色など</text>
+  <text class="jp sub" x="352" y="268">9項目（上限は10個）</text>
+
+  <path class="arw" d="M582 218 L606 218"/>
+
+  <rect class="box" x="610" y="130" width="250" height="176" rx="3"/>
+  <text class="mn lbl" x="632" y="164" style="font-size:18px">03 標準機能</text>
+  <text class="jp ttl" x="632" y="204">カート</text>
+  <text class="jp sub" x="632" y="240">セットは1行にまとまり</text>
+  <text class="jp sub" x="632" y="268">最初に見えるのは2項目</text>
+
+  <path class="arw" d="M862 218 L886 218"/>
+
+  <rect class="box-a" x="890" y="130" width="260" height="176" rx="3"/>
+  <text class="mn lbl" x="912" y="164" style="font-size:18px; fill:#bc3b1e">04 追加したページ</text>
+  <text class="jp ttl" x="912" y="204">確認して直す</text>
+  <text class="jp sub" x="912" y="240">一膳ごとに並べて見せ</text>
+  <text class="jp sub" x="912" y="268">文字だけ直せる</text>
+
+  <text class="mn lbl" x="50" y="386">CODE — 文字だけ直すときの順番</text>
+  <line x1="50" y1="404" x2="1150" y2="404" stroke="#d7dde4"/>
+
+  <rect class="box" x="50" y="436" width="330" height="150" rx="3"/>
+  <text class="mn lbl" x="72" y="470" style="font-size:18px">A</text>
+  <text class="jp ttl" x="72" y="510" style="font-size:24px">新しい文字で入れる</text>
+  <text class="jp sub" x="72" y="546">木・長さ・色・箱はそのまま写す</text>
+
+  <path class="arw" d="M382 511 L426 511"/>
+
+  <rect class="box" x="430" y="436" width="330" height="150" rx="3"/>
+  <text class="mn lbl" x="452" y="470" style="font-size:18px">B</text>
+  <text class="jp ttl" x="452" y="510" style="font-size:24px">元の行を消す</text>
+  <text class="jp sub" x="452" y="546">Aが失敗したら、消さずに残す</text>
+
+  <path class="arw" d="M762 511 L806 511"/>
+
+  <rect class="box" x="810" y="436" width="340" height="150" rx="3"/>
+  <text class="mn lbl" x="832" y="470" style="font-size:18px">C</text>
+  <text class="jp ttl" x="832" y="510" style="font-size:24px">カートの表示を更新</text>
+  <text class="jp sub" x="832" y="546">行は1つ、価格は変わらない</text>
+</svg>
