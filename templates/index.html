@@ -74,7 +74,7 @@
 </section>
 
 
-<!-- ========== 道具の帯 ========== -->
+<!-- ========== 道具の帯（公式ロゴ。ふだんは墨色、触れると各社の色。ロゴの出典は data/tool_icons.py） ========== -->
 <section class="tools" aria-label="案件で使ってきた技術">
   <p class="tools__label">使ってきた<br>技術</p>
   <div class="tools__rows">
@@ -84,7 +84,12 @@
       <div class="marquee__track">
         {% for copy in [0, 1] %}
         <ul{% if copy %} aria-hidden="true"{% endif %}>
-          {% for t in row %}<li>{{ t }}</li>{% endfor %}
+          {% for t in row %}
+          <li class="tool"{% if t.icon %} style="--brand: {{ t.icon.hex }}"{% endif %}>
+            {%- if t.icon %}<svg class="tool__logo" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path d="{{ t.icon.path }}"/></svg>{% endif -%}
+            <span>{{ t.name }}</span>
+          </li>
+          {% endfor %}
         </ul>
         {% endfor %}
       </div>

@@ -12,6 +12,7 @@ from dotenv import load_dotenv
 import os
 
 from data import works, services, profile
+from data.tool_icons import TOOL_ICONS
 
 # .env ファイルの読み込み
 load_dotenv()
@@ -162,8 +163,9 @@ def index():
         service_images={s['key']: static_exists(s['image']) for s in services.SERVICES},
         support=services.SUPPORT,
         care=services.CARE,
-        # 道具の帯。案件で使った技術を分類をまたいで1列に並べる
-        tools=[item for group in profile.TECH_STACK for item in group['items']],
+        # 道具の帯。案件で使った技術を分類をまたいで1列に並べ、公式ロゴがあるものはロゴを添える
+        tools=[{'name': item, 'icon': TOOL_ICONS.get(item)}
+               for group in profile.TECH_STACK for item in group['items']],
         free_consult=services.FREE_CONSULT,
         price_note=services.PRICE_NOTE,
         process=services.PROCESS,
