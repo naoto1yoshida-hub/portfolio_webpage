@@ -527,11 +527,12 @@ main { flex: 1 0 auto; position: relative; z-index: 1; overflow-x: clip; }
 .marquee + .marquee { margin-top: 4px; }
 .marquee__track { display: flex; width: max-content; }
 .marquee ul { display: flex; flex: none; }
-/* 1つの技術 = 公式ロゴ＋名前。ロゴはふだん墨色で揃え、触れたときだけ各社の公式色（--brand）に変わる */
+/* 1つの技術 = 公式ロゴ＋名前。ロゴは各社の公式色（--brand）で出す。触れると少し大きく傾く。
+   「色はティールだけ」の例外: ロゴは他社の印なので、その会社の色のまま見せる（2026-12-15 オーナー指示） */
 .tool { display: flex; align-items: center; gap: 10px; padding: 6px 48px 6px 0; font-family: var(--label), var(--ja); font-size: clamp(15px, 1.2vw, 18px); font-weight: 600; line-height: 1.4; letter-spacing: 0.02em; color: var(--ink-2); white-space: nowrap; transition: color 0.3s; }
-.tool__logo { flex: none; width: 26px; height: 26px; fill: currentColor; transition: fill 0.3s, transform 0.5s var(--ease-expo); }
+.tool__logo { flex: none; width: 26px; height: 26px; fill: var(--brand, currentColor); transition: transform 0.5s var(--ease-expo); }
 .tool:hover { color: var(--ink); }
-.tool:hover .tool__logo { fill: var(--brand, currentColor); transform: scale(1.18) rotate(-6deg); }
+.tool:hover .tool__logo { transform: scale(1.18) rotate(-6deg); }
 .js-motion .marquee__track { animation: marquee 60s linear infinite; }
 .js-motion .marquee--rev .marquee__track { animation-direction: reverse; animation-duration: 70s; }
 .tools:hover .marquee__track { animation-play-state: paused; }

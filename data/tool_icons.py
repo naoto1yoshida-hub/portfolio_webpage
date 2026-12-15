@@ -3,7 +3,7 @@
 
 出典: Simple Icons 16.38.0（https://simpleicons.org/ 、アイコン集は CC0）。
 各ロゴの商標は各社に帰属する。ここでは「案件で使った技術」を示す目的でのみ使う。
-path は 24×24 の座標系の1本の線、hex は各社の公式色（帯ではふだん墨色、触れたときだけこの色）。
+path は 24×24 の座標系の1本の線、hex は各社の公式色（帯ではこの色でロゴを塗る）。
 ロゴの無い技術（OpenAI API・pgvector・FAISS・DINOv2・ローカルASR・openpyxl）と、
 ロゴの利用条件が合わない Rust / Tauri（Tauri は非営利限定、Rust は表示義務つき）は名前だけを出す。
 作り直すときは Simple Icons の icons/<slug>.svg の path と data/simple-icons.json の hex を写す。
