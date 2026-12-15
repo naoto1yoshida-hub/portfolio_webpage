@@ -154,8 +154,6 @@ def index():
     return render_template(
         'index.html',
         hero=profile.HERO,
-        hero_video=static_exists(profile.HERO['video']),
-        hero_poster=static_exists(profile.HERO['poster']),
         gallery=gallery_images(),
         featured=works.all_cases(),
         continuous=profile.CONTINUOUS,

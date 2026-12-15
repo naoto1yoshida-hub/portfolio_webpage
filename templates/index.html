@@ -31,16 +31,8 @@
 
 <!-- ========== 最初の画面 ========== -->
 <section class="hero" id="hero">
+  {# 動画は使わず、明るい面に名前を置く（2026-12-15 オーナー指示「動画をやめて、もっと明るくクリーンに」。白一色を選択） #}
   <div class="hero__stage">
-    <div class="hero__bg{% if not hero_video %} hero__bg--still{% endif %}">
-      {% if hero_video %}
-      <video muted loop playsinline preload="auto"
-             {% if hero_poster %}poster="{{ url_for('static', filename=hero.poster) }}"{% endif %}
-             src="{{ url_for('static', filename=hero.video) }}"></video>
-      {% elif hero_poster %}
-      <img src="{{ url_for('static', filename=hero.poster) }}" alt="">
-      {% endif %}
-    </div>
 
     <div class="hero__content">
       <h1 class="visually-hidden">{{ site.name }} / {{ hero.name }} — {{ site.role }}。{{ site.tagline }}</h1>
