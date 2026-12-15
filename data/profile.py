@@ -58,19 +58,13 @@ HIGHLIGHTS = [
         "label": "図面検索システムの取込実績",
         "note": "29,506ページ / 2026-07 時点",
     },
-    {
-        "value": "認定",
-        "unit": "",
-        "label": "プロクラウドワーカー",
-        "note": "クラウドワークス 2026年7月審査",
-    },
 ]
 
 PROFILE = {
     "name": "吉田 尚人",
     "name_en": "Naoto Yoshida",
     "role": "生成AI伴走型エンジニア / TEGG Engineering",
-    "badges": ["製造業の現職", "プロクラウドワーカー認定", "フルリモート対応"],
+    "badges": ["製造業の現職", "フルリモート対応"],
     "headline": "営業12年。現場の困りごとを、自分で実装する側に回りました。",
     "story": [
         "中古車販売の営業を約5年、そのあと製造業の営業へ移りました。"
@@ -99,7 +93,7 @@ PROFILE = {
         {
             "label": "クラウドワークス",
             "url": "https://crowdworks.jp/public/employees/6719291",
-            "note": "プロクラウドワーカー認定",
+            "note": "お仕事のご依頼窓口",
         },
         {"label": "X", "url": "https://x.com/061426", "note": "日々の開発記録"},
         {"label": "note", "url": "https://note.com/nysyyysyhy", "note": "AI活用の記事"},
