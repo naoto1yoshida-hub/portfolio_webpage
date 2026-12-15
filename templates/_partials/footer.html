@@ -1,23 +1,63 @@
-<footer class="ftr" data-zone="black">
-  <div class="ftr__inner">
-    <nav class="ftr__nav" aria-label="フッターメニュー">
-      <ul class="ftr__big">
-        <li><a class="roll" href="{{ url_for('works_index') }}"><span>WORKS</span><span aria-hidden="true">WORKS</span></a></li>
-        <li><a class="roll" href="{{ url_for('index') }}#services"><span>SERVICES</span><span aria-hidden="true">SERVICES</span></a></li>
-        <li><a class="roll" href="{{ url_for('index') }}#profile"><span>PROFILE</span><span aria-hidden="true">PROFILE</span></a></li>
-        <li><a class="roll" href="{{ url_for('index') }}#contact"><span>CONTACT</span><span aria-hidden="true">CONTACT</span></a></li>
-      </ul>
-      <ul class="ftr__small">
-        {% for link in profile_links %}
-        <li><a class="roll" href="{{ link.url }}" target="_blank" rel="noopener noreferrer"><span>{{ link.label }}</span><span aria-hidden="true">{{ link.label }}</span></a></li>
-        {% endfor %}
-      </ul>
+{% import '_partials/icons.html' as ic %}
+{#
+  フッター。上から「次に押すもの4つ」→ ロゴと一文 → 灰色の面のサイトマップ → 著作表示。
+#}
+<footer class="ftr">
+  <div class="shell">
+    <ul class="ftr__ctas">
+      <li><a class="ftr__cta" href="{{ url_for('index') }}#contact"><span>無料で相談する</span><i class="dot-arrow">{{ ic.arrow() }}</i></a></li>
+      <li><a class="ftr__cta" href="{{ url_for('works_index') }}"><span>実績一覧を見る</span><i class="dot-arrow">{{ ic.arrow() }}</i></a></li>
+      <li><a class="ftr__cta" href="{{ url_for('index') }}#faq"><span>よくある質問</span><i class="dot-arrow">{{ ic.arrow() }}</i></a></li>
+      {% set cw = profile_links[0] %}
+      <li><a class="ftr__cta" href="{{ cw.url }}" target="_blank" rel="noopener noreferrer"><span>{{ cw.label }}で依頼する</span><i class="dot-arrow">{{ ic.ext() }}</i></a></li>
+    </ul>
+
+    <div class="ftr__brand">
+      <a class="ftr__logo" href="{{ url_for('index') }}" aria-label="{{ site.name }} トップへ"><b>TEGG</b><span>ENGINEERING</span></a>
+      <p class="ftr__tag">生成AI × 製造業。中小企業の業務改善を、実装まで。</p>
+      <p class="ftr__badge">プロクラウドワーカー認定<br><small>クラウドワークス 2026年7月審査</small></p>
+    </div>
+
+    <nav class="ftr__map" aria-label="サイトマップ">
+      <div>
+        <p class="ftr__group">できること</p>
+        <ul>
+          {% for s in nav_services %}
+          <li><a href="{{ url_for('index') }}#svc-{{ s.key }}">{{ s.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div>
+        <p class="ftr__group">実績</p>
+        <ul>
+          {% for c in nav_cases %}
+          <li><a href="{{ url_for('work_detail', slug=c.slug) }}">{{ c.title }}</a></li>
+          {% endfor %}
+          <li><a href="{{ url_for('works_index') }}">実績一覧（全{{ works_total }}件）</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="ftr__group">このサイトについて</p>
+        <ul>
+          <li><a href="{{ url_for('index') }}#process">進め方</a></li>
+          <li><a href="{{ url_for('index') }}#profile">プロフィール</a></li>
+          <li><a href="{{ url_for('index') }}#faq">よくある質問</a></li>
+          <li><a href="{{ url_for('index') }}#contact">お問い合わせ</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="ftr__group">外部のページ</p>
+        <ul>
+          {% for link in profile_links %}
+          <li><a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}{{ ic.ext('ico ico--sm') }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
     </nav>
 
     <div class="ftr__foot">
-      <p class="ftr__tag">生成AI × 製造業。中小企業の業務改善を、実装まで。</p>
-      <a class="ftr__top" href="#main">Back to top</a>
-      <p class="ftr__copy">{{ site.name|upper }} &copy; 2026</p>
+      <p>&copy; 2026 {{ site.name }}</p>
+      <a href="#main">ページの先頭へ</a>
     </div>
   </div>
 </footer>

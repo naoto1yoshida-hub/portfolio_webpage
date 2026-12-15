@@ -1,3 +1,4 @@
+{% import '_partials/icons.html' as ic %}
 {#
   実績カード。トップページの主要実績で使う。
   引数: case（data/works.py の CASES の1件）
@@ -33,11 +34,11 @@
 
     <div class="card__foot">
       <a class="tlink" href="{{ url_for('work_detail', slug=case.slug) }}">
-        この案件の詳細を読む <span class="tlink__arrow" aria-hidden="true">&rarr;</span>
+        この案件の詳細を読む{{ ic.arrow() }}
       </a>
       {% if case.demo_url %}
       <a class="tlink" href="{{ case.demo_url }}" target="_blank" rel="noopener noreferrer">
-        公開デモを見る <span class="tlink__arrow" aria-hidden="true">&#8599;</span>
+        公開デモを見る{{ ic.ext() }}
       </a>
       {% endif %}
     </div>

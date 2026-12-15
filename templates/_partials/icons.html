@@ -1,0 +1,42 @@
+{#
+  線だけのアイコン。色は currentColor、太さは CSS の stroke-width で揃える。
+  使い方: {% import '_partials/icons.html' as ic %} → {{ ic.arrow() }}
+#}
+
+{# 右向きの矢印。ボタンとリンクの末尾に置く #}
+{% macro arrow(cls='ico') -%}
+<svg class="{{ cls }}" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{%- endmacro %}
+
+{# 小さな山形。一覧の行・メニューの見出しの末尾に置く #}
+{% macro chev(cls='ico ico--chev') -%}
+<svg class="{{ cls }}" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{%- endmacro %}
+
+{# 別のサイトへ移るリンクの印 #}
+{% macro ext(cls='ico') -%}
+<svg class="{{ cls }}" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{%- endmacro %}
+
+{# 左右の送りボタン #}
+{% macro prev() -%}
+<svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{%- endmacro %}
+{% macro next() -%}
+<svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{%- endmacro %}
+
+{# サービスの絵柄。立体図の板に載せる #}
+{% macro svc_icon(name) -%}
+<svg class="iso__icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+{%- if name == 'automation' %}
+  <path d="M38 22a14 14 0 0 0-25.5-6.5"/><path d="M12 9v7h7"/><path d="M10 26a14 14 0 0 0 25.5 6.5"/><path d="M36 39v-7h-7"/>
+{%- elif name == 'ai' %}
+  <path d="M8 10h32v21H20l-9 7v-7H8z"/><path d="M15 18h18M15 24h11"/>
+{%- elif name == 'system' %}
+  <rect x="6" y="9" width="36" height="28" rx="3"/><path d="M6 17h36M17 17v20M22 24h14M22 30h10"/>
+{%- else %}
+  <circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="6"/><path d="M13.4 13.4l6.4 6.4M28.2 28.2l6.4 6.4M34.6 13.4l-6.4 6.4M19.8 28.2l-6.4 6.4"/>
+{%- endif %}
+</svg>
+{%- endmacro %}

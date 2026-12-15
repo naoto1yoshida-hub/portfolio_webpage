@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% import '_partials/icons.html' as ic %}
 
 {% block title %}実績一覧｜{{ site.name }}{% endblock %}
 {% block description %}TEGG Engineering のこれまでの開発実績{{ works_total }}件。製造業向けの図面検索・見積・品質管理システムから、EC在庫ダッシュボード、業務自動化ツール、Web制作まで。{% endblock %}
@@ -13,8 +14,7 @@
     </nav>
     <h1 class="page-head__title">実績一覧</h1>
     <p class="page-head__lead">
-      これまでに作った{{ works_total }}件です。クライアント名は伏せ、業種と規模で表記しています。
-      詳しく書けるものは案件ごとの詳細ページにまとめました。
+      これまでに作った{{ works_total }}件です。クライアント名は伏せ、業種と規模で表記しています。詳しく書けるものは案件ごとの詳細ページにまとめました。
     </p>
   </div>
 </section>
@@ -77,12 +77,12 @@
             <div class="row__links">
               {% if w.detail_slug %}
               <a class="tlink" href="{{ url_for('work_detail', slug=w.detail_slug) }}">
-                詳細を読む <span class="tlink__arrow" aria-hidden="true">&rarr;</span>
+                詳細を読む{{ ic.arrow() }}
               </a>
               {% endif %}
               {% if w.url %}
               <a class="tlink" href="{{ w.url }}" target="_blank" rel="noopener noreferrer">
-                {{ '公開デモを見る' if w.detail_slug else '公開ページを見る' }} <span class="tlink__arrow" aria-hidden="true">&#8599;</span>
+                {{ '公開デモを見る' if w.detail_slug else '公開ページを見る' }}{{ ic.ext() }}
               </a>
               {% endif %}
             </div>
@@ -95,9 +95,7 @@
     {% endfor %}
 
     <p class="price-note" style="margin-top: var(--s7);">
-      受託案件の本番URLは社内システムのため掲載していません。
-      掲載可能なものだけリンクを付けています。画面はすべてダミーデータまたは構成図で、
-      クライアントの実データは使用していません。
+      受託案件の本番URLは社内システムのため掲載していません。掲載可能なものだけリンクを付けています。画面はすべてダミーデータまたは構成図で、クライアントの実データは使用していません。
     </p>
   </div>
 </section>

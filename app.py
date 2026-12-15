@@ -128,6 +128,9 @@ def inject_globals():
         'site': profile.SITE,
         'works_total': works.total_count(),
         'profile_links': profile.PROFILE['links'],
+        # フッターのサイトマップ
+        'nav_services': services.SERVICES + [services.CARE],
+        'nav_cases': works.all_cases()[:4],
     }
 
 
@@ -160,6 +163,9 @@ def index():
         services=services.SERVICES,
         service_images={s['key']: static_exists(s['image']) for s in services.SERVICES},
         support=services.SUPPORT,
+        care=services.CARE,
+        # 道具の帯。案件で使った技術を分類をまたいで1列に並べる
+        tools=[item for group in profile.TECH_STACK for item in group['items']],
         free_consult=services.FREE_CONSULT,
         price_note=services.PRICE_NOTE,
         process=services.PROCESS,

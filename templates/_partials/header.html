@@ -1,22 +1,29 @@
 {#
-  右上に固定する文字だけのナビ。文字は2段重ねで、ホバーで上へ送る。
-  mix-blend-mode: difference で、明るい面の上でも読めるようにしている。
+  上に固定する白い帯。左にロゴ、中央にページ内の案内、右に押せるもの（相談・実績）を2つ。
+  スマートフォンでは右のボタンで全画面の一覧を開く（script.js）。
 #}
 <header class="hdr">
-  <a class="hdr__logo" href="{{ url_for('index') }}" aria-label="{{ site.name }} トップへ">
-    <span>TEGG</span>
-  </a>
+  <div class="hdr__bar">
+    <a class="hdr__logo" href="{{ url_for('index') }}" aria-label="{{ site.name }} トップへ">
+      <b>TEGG</b><span>ENGINEERING</span>
+    </a>
 
-  <nav class="hdr__nav" id="navMenu" aria-label="メインメニュー">
-    <ul>
-      <li><a class="roll" href="{{ url_for('works_index') }}"><span>WORKS</span><span aria-hidden="true">WORKS</span></a></li>
-      <li><a class="roll" href="{{ url_for('index') }}#services"><span>SERVICES</span><span aria-hidden="true">SERVICES</span></a></li>
-      <li><a class="roll" href="{{ url_for('index') }}#profile"><span>PROFILE</span><span aria-hidden="true">PROFILE</span></a></li>
-      <li><a class="roll" href="{{ url_for('index') }}#contact"><span>CONTACT</span><span aria-hidden="true">CONTACT</span></a></li>
-    </ul>
-  </nav>
+    <nav class="hdr__nav" id="navMenu" aria-label="メインメニュー">
+      <ul class="hdr__links">
+        <li><a href="{{ url_for('index') }}#services">できること</a></li>
+        <li><a href="{{ url_for('index') }}#works">実績</a></li>
+        <li><a href="{{ url_for('index') }}#process">進め方</a></li>
+        <li><a href="{{ url_for('index') }}#profile">プロフィール</a></li>
+        <li><a href="{{ url_for('index') }}#faq">よくある質問</a></li>
+      </ul>
+      <div class="hdr__actions">
+        <a class="pill pill--line" href="{{ url_for('works_index') }}">実績一覧</a>
+        <a class="pill pill--fill" href="{{ url_for('index') }}#contact">無料で相談する</a>
+      </div>
+    </nav>
 
-  <button class="hdr__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="メニューを開く">
-    <span></span><span></span>
-  </button>
+    <button class="hdr__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="メニューを開く">
+      <span></span><span></span>
+    </button>
+  </div>
 </header>

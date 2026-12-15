@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% import '_partials/icons.html' as ic %}
 
 {% block title %}{{ case.title }}｜実績｜{{ site.name }}{% endblock %}
 {% block description %}{{ case.lead }}。{{ case.summary }}{% endblock %}
@@ -21,7 +22,7 @@
     {% if case.demo_url %}
     <div class="case__demo">
       <a class="btn btn--primary" href="{{ case.demo_url }}" target="_blank" rel="noopener noreferrer">
-        {{ case.demo_label or '公開ページを見る' }} <span aria-hidden="true">&#8599;</span>
+        {{ case.demo_label or '公開ページを見る' }}{{ ic.ext() }}
       </a>
       {% if case.demo_note %}<p class="case__demo-note">{{ case.demo_note }}</p>{% endif %}
     </div>
@@ -214,7 +215,7 @@
     </div>
     <p style="margin-top: var(--s6);">
       <a class="tlink" href="{{ url_for('works_index') }}">
-        全{{ works_total }}件を見る <span class="tlink__arrow" aria-hidden="true">&rarr;</span>
+        全{{ works_total }}件を見る{{ ic.arrow() }}
       </a>
     </p>
   </div>

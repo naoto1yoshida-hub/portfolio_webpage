@@ -1,15 +1,16 @@
-<section class="cta-band" data-zone="black">
+{% import '_partials/icons.html' as ic %}
+{# 下層ページの締め。灰色の面に、相談の一言と押すもの2つ #}
+<section class="cta-band">
   <div class="shell cta-band__inner">
     <div>
       <h2 class="cta-band__title">まず、いま困っていることを聞かせてください</h2>
       <p class="cta-band__lead">
-        何を作るべきかが決まっていない段階で構いません。初回のヒアリングは無料です。
-        作らずに済む方法があれば、そのこともお伝えします。
+        何を作るべきかが決まっていない段階で構いません。初回のヒアリングは無料です。作らずに済む方法があれば、そのこともお伝えします。
       </p>
     </div>
     <div class="cta-band__actions">
-      <a class="more" href="{{ url_for('index') }}#contact"><span class="more__label">無料で相談する</span>{% include '_partials/play_icon.html' %}</a>
-      <a class="more more--quiet" href="{{ url_for('works_index') }}"><span class="more__label">実績を見る</span>{% include '_partials/play_icon.html' %}</a>
+      <a class="pill pill--fill pill--lg" href="{{ url_for('index') }}#contact">無料で相談する<i class="dot-arrow">{{ ic.arrow() }}</i></a>
+      <a class="pill pill--line pill--lg" href="{{ url_for('works_index') }}">実績一覧を見る</a>
     </div>
   </div>
 </section>

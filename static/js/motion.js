@@ -2,12 +2,11 @@
    TEGG Engineering — 動き
 
    script.js はナビ・FAQ・フォーム・.rise の表示を持つ。ここは動きだけを持つ。
-   - 背景の線の輪（canvas）
    - 冒頭演出の進行（html[data-load] を 0 → 1 → 2 と進める。見た目は CSS が持つ）
    - ヒーローの名前の組み上げ（GSAP）
    - 見出しと宣言文のせり上げ（GSAP + ScrollTrigger）
 
-   html.js-motion が無いとき（動きを減らす設定）は、輪を静止画で1回描くだけ。
+   html.js-motion が無いとき（動きを減らす設定）は、何もしない。
    GSAP が読み込めなかったときは js-motion を外して、すべて静的に戻す。
    ========================================================================== */
 
@@ -17,71 +16,8 @@
   var root = document.documentElement;
   var motion = root.classList.contains('js-motion');
 
-  /* ------------------------------------------------------- 背景の線の輪 */
-
-  // 太い円が1本と、その一部だけがほどけて波打つ細い線の束
-  (function ring() {
-    var canvas = document.querySelector('.ring');
-    if (!canvas || !canvas.getContext) return;
-    var ctx = canvas.getContext('2d');
-    var size = 0;
-    var STRANDS = 8;
-    var STEPS = 220;
-
-    function resize() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      size = canvas.clientWidth;
-      canvas.width = canvas.height = Math.round(size * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function draw(t) {
-      var c = size / 2;
-      var r = size * 0.43;
-      ctx.clearRect(0, 0, size, size);
-
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
-      ctx.lineWidth = Math.max(2, size * 0.008);
-      ctx.beginPath();
-      ctx.arc(c, c, r, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // ほどける範囲の中心は、ゆっくり円周を回る
-      var center = Math.PI * 0.62 + t * 0.05;
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
-      for (var s = 1; s <= STRANDS; s++) {
-        ctx.beginPath();
-        for (var i = 0; i <= STEPS; i++) {
-          var a = (i / STEPS) * Math.PI * 2;
-          var d = Math.atan2(Math.sin(a - center), Math.cos(a - center));
-          var env = Math.abs(d) < 1.15 ? Math.pow(Math.cos((d / 1.15) * Math.PI / 2), 2) : 0;
-          var wave = Math.sin(d * 5 + t * 0.6 + s * 0.35) * 0.6 + Math.sin(d * 11 - t * 0.4) * 0.4;
-          var rr = r + env * (s / STRANDS) * size * 0.07 * (0.55 + wave * 0.45);
-          var x = c + Math.cos(a) * rr;
-          var y = c + Math.sin(a) * rr;
-          if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
-        }
-        ctx.stroke();
-      }
-    }
-
-    resize();
-    draw(0);
-    window.addEventListener('resize', function () { resize(); draw(0); });
-    if (!motion) return;
-
-    var last = 0;
-    function loop(now) {
-      requestAnimationFrame(loop);
-      if (document.hidden || now - last < 33) return; // 30fps で足りる
-      last = now;
-      draw(now / 1000);
-    }
-    requestAnimationFrame(loop);
-  })();
-
   if (!motion) return;
+
 
   var opening = document.querySelector('.opening');
   var title = document.querySelector('.title');

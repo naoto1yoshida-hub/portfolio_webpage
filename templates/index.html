@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% import '_partials/icons.html' as ic %}
 
 {% block body_class %}is-home{% endblock %}
 
@@ -21,58 +22,92 @@
 
 {% block content %}
 
-<!-- ========== ヒーロー ========== -->
+{#
+  トップの並び（参考: antia.jp の組み立て。色は白地、ティールは押せる所だけ）
+  1 最初の画面（左に名前、右に案内）→ 2 道具の帯 → 3 宣言 → 4 できること（右の立体図が追従）
+  → 5 進め方 → 6 実績の横送り → 7 選ばれる理由 → 8 公開デモが重なる欄 → 9 プロフィール
+  → 10 よくある質問 → 11 お問い合わせ
+#}
+
+<!-- ========== 最初の画面 ========== -->
 <section class="hero" id="hero">
-  <div class="hero__bg{% if not hero_video %} hero__bg--still{% endif %}">
-    {% if hero_video %}
-    <video muted loop playsinline preload="auto"
-           {% if hero_poster %}poster="{{ url_for('static', filename=hero.poster) }}"{% endif %}
-           src="{{ url_for('static', filename=hero.video) }}"></video>
-    {% elif hero_poster %}
-    <img src="{{ url_for('static', filename=hero.poster) }}" alt="ヒーローの背景に置いた構造体の写真">
-    {% else %}
-    {# 動画が届くまでの仮の背景。梁が斜めに走る構造体を線と面で描く #}
-    <svg class="hero__beams" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <g class="hero__beams-a">
-        {% for i in range(9) %}
-        <path d="M{{ 520 + i * 190 }} -80 L{{ 760 + i * 190 }} -80 L{{ 1560 + i * 190 }} 1000 L{{ 1320 + i * 190 }} 1000Z"/>
-        {% endfor %}
-      </g>
-      <g class="hero__beams-b">
-        {% for i in range(6) %}
-        <path d="M-100 {{ 60 + i * 150 }} H900 V{{ 96 + i * 150 }} H-100Z"/>
-        {% endfor %}
-      </g>
-    </svg>
-    {% endif %}
-  </div>
-
-  <div class="hero__content">
-    <h1 class="visually-hidden">{{ site.name }} / {{ hero.name }} — {{ site.role }}。{{ site.tagline }}</h1>
-
-    {# 名前の演出。文字割りと幅合わせは motion.js が行う。JS が無くても2行はそのまま読める #}
-    <div class="title" aria-hidden="true">
-      <div class="title__zoom">
-        <div class="title__mini">{{ hero.mark }}</div>
-        <div class="title__mark">{{ hero.mark }}</div>
-        <div class="title__name">{{ hero.name }}</div>
-      </div>
-      <div class="title__roles">
-        {% for role in hero.roles %}<div><span>{{ role }}</span></div>{% endfor %}
-      </div>
+  <div class="hero__stage">
+    <div class="hero__bg{% if not hero_video %} hero__bg--still{% endif %}">
+      {% if hero_video %}
+      <video muted loop playsinline preload="auto"
+             {% if hero_poster %}poster="{{ url_for('static', filename=hero.poster) }}"{% endif %}
+             src="{{ url_for('static', filename=hero.video) }}"></video>
+      {% elif hero_poster %}
+      <img src="{{ url_for('static', filename=hero.poster) }}" alt="">
+      {% endif %}
     </div>
-  </div>
 
-  <div class="scrolldown" aria-hidden="true">
-    <span class="scrolldown__label">SCROLL</span>
-    <span class="scrolldown__line"></span>
+    <div class="hero__content">
+      <h1 class="visually-hidden">{{ site.name }} / {{ hero.name }} — {{ site.role }}。{{ site.tagline }}</h1>
+
+      {# 名前の演出。文字割りと幅合わせは motion.js が行う。JS が無くても2行はそのまま読める #}
+      <div class="title" aria-hidden="true">
+        <div class="title__zoom">
+          <div class="title__mini">{{ hero.mark }}</div>
+          <div class="title__mark">{{ hero.mark }}</div>
+          <div class="title__name">{{ hero.name }}</div>
+        </div>
+        <div class="title__roles">
+          {% for role in hero.roles %}<div><span>{{ role }}</span></div>{% endfor %}
+        </div>
+      </div>
+      <p class="hero__tag">{{ site.tagline }}</p>
+    </div>
+
+    {# 右側の案内。見出し＋説明1行を細い罫で区切って縦に並べる #}
+    <nav class="hero__menu" aria-label="このページの案内">
+      <a href="#works">
+        <span class="hero__menu-t">実績を見る{{ ic.chev() }}</span>
+        <span class="hero__menu-d">図面検索・見積・社内チャットボット。本番で動いているもの</span>
+      </a>
+      <a href="#services">
+        <span class="hero__menu-t">できることと料金{{ ic.chev() }}</span>
+        <span class="hero__menu-d">業務自動化・AIチャットボット・業務システム・保守</span>
+      </a>
+      <a href="#process">
+        <span class="hero__menu-t">進め方{{ ic.chev() }}</span>
+        <span class="hero__menu-d">動くものを先に作り、実データで詰める</span>
+      </a>
+      <a href="#contact">
+        <span class="hero__menu-t">無料で相談する{{ ic.chev() }}</span>
+        <span class="hero__menu-d">何を作るか決まっていない段階から伺います</span>
+      </a>
+    </nav>
   </div>
 </section>
 
 
-<!-- ========== 宣言文 ========== -->
-<section class="intro">
+<!-- ========== 道具の帯 ========== -->
+<section class="tools" aria-label="案件で使ってきた技術">
+  <p class="tools__label">使ってきた<br>技術</p>
+  <div class="tools__rows">
+    {% for row in [tools[0::2], tools[1::2]] %}
+    {% set rev = loop.index == 2 %}
+    <div class="marquee{% if rev %} marquee--rev{% endif %}">
+      <div class="marquee__track">
+        {% for copy in [0, 1] %}
+        <ul{% if copy %} aria-hidden="true"{% endif %}>
+          {% for t in row %}<li>{{ t }}</li>{% endfor %}
+        </ul>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+
+<!-- ========== 宣言 ========== -->
+<section class="intro" id="about">
   <div class="shell">
+    <p class="kicker">製造業のみなさまへ</p>
+    <h2 class="sec-title">{{ hero.lead_heading }}</h2>
+
     <p class="statement" aria-label="I build AI tools for the factory floor.">
       {% for line in hero.statement %}
       <span class="statement__line" style="--indent: {{ line.indent }};" aria-hidden="true">
@@ -81,212 +116,113 @@
       {% endfor %}
     </p>
 
-    <div class="intro__body">
-      <h2 class="intro__heading">{{ hero.lead_heading }}</h2>
+    <div class="intro__grid">
       <p class="intro__lead">{{ hero.lead }}</p>
-    </div>
-
-    <dl class="facts">
-      {% for h in highlights %}
-      <div class="facts__item rise">
-        <dt class="facts__label">{{ h.label }}</dt>
-        <dd class="facts__value">{{ h.value }}{% if h.unit %}<small>{{ h.unit }}</small>{% endif %}</dd>
-        <dd class="facts__note">{{ h.note }}</dd>
-      </div>
-      {% endfor %}
-    </dl>
-  </div>
-</section>
-
-
-<!-- ========== 実績 ========== -->
-<section class="works" id="works">
-  <div class="shell">
-    <h2 class="head head--xl" data-split>WORKS<small>実績 — 詳細を書いた{{ featured|length }}件 / 全{{ works_total }}件</small></h2>
-  </div>
-
-  {#
-    実績を「号」として机に並べる。1件を1冊の号の表紙にし、押すと見開きの誌面に開く（script.js）。
-    表紙と目次はそれぞれ詳細ページへのリンクで、JS が無いときはそのまま詳細へ移る。
-    色は紙・墨・ティールだけで、案件ごとに色を変えない（.design/rejections.md 2026-11-10）
-  #}
-  <div class="shell works__lead">
-    <p>1件を1冊の号として並べました。表紙を押すと、説明と実際の画面が見開きで開きます。</p>
-  </div>
-
-  <div class="issues" data-issues role="list" aria-label="実績の号">
-    {% for case in featured %}
-    {% set shot = case.screens[0] if case.screens else none %}
-    {% set stat = case.stats[0] %}
-    <a class="cover" role="listitem" href="{{ url_for('work_detail', slug=case.slug) }}" data-issue="{{ loop.index0 }}"
-       aria-label="No.{{ '%02d'|format(loop.index) }} {{ case.title }} — {{ case.lead }}">
-      <span class="cover__in" aria-hidden="true">
-        <span class="cover__mast"><b>TEGG WORKS</b><span>No.{{ '%02d'|format(loop.index) }} — {{ case.period.split('月')[0]|replace('年', '.') }}</span></span>
-        <span class="cover__en">{% for word in case.slug.split('-') %}<span>{{ word|upper }}</span>{% endfor %}<i>{{ 'client work' if case.category == 'client' else ('public demo' if case.category == 'demo' else 'own product') }}</i></span>
-        <span class="cover__pic{% if not shot %} cover__pic--diagram{% endif %}">
-          {% if shot %}
-          <img src="{{ url_for('static', filename='images/screens/' ~ shot.file) }}" alt="{{ shot.alt }}" loading="lazy" decoding="async">
-          {% else %}
-          <img src="{{ url_for('static', filename='images/diagrams/' ~ case.diagram) }}" alt="{{ case.diagram_alt }}" loading="lazy" decoding="async">
-          {% endif %}
-        </span>
-        <span class="cover__lines"><span class="cover__val">{{ stat.value }}<small>{{ stat.unit }}</small></span><span class="cover__cap"><b>{{ case.title }}</b>{{ stat.label }}</span></span>
-      </span>
-    </a>
-    {% endfor %}
-  </div>
-
-  <div class="shell">
-    <p class="contents__head">CONTENTS</p>
-    <ol class="contents">
-      {% for case in featured %}
-      {% set stat = case.stats[0] %}
-      <li><a href="{{ url_for('work_detail', slug=case.slug) }}" data-issue="{{ loop.index0 }}"><span class="contents__n">No.{{ '%02d'|format(loop.index) }}</span><span class="contents__t">{{ case.title }}</span><span class="contents__v">{{ stat.value }}{{ stat.unit }}</span></a></li>
-      {% endfor %}
-    </ol>
-
-    <div class="works__more">
-      <p class="works__note">
-        クライアント名は伏せ、業種と規模で表記しています。
-        画面はどれも架空のデータを入れて撮ったもので、実案件のデータは写していません。
-      </p>
-      <div class="works__button">
-        <a class="more" href="{{ url_for('works_index') }}">
-          <span class="more__label">VIEW<br>MORE</span>{% include '_partials/play_icon.html' %}
-        </a>
-        <p>ALL {{ works_total }} WORKS</p>
-      </div>
-    </div>
-  </div>
-
-  {# 見開きの中身。号ごとに左頁・右頁を用意し、開いたときに script.js が見開きへ写す #}
-  {% for case in featured %}
-  {% set shot = case.screens[0] if case.screens else none %}
-  <template data-issue-tpl>
-    <div data-part="l">
-      <div class="spread__kicker"><span>No.{{ '%02d'|format(loop.index) }} — {{ 'CLIENT WORK' if case.category == 'client' else ('PUBLIC DEMO' if case.category == 'demo' else 'OWN PRODUCT') }}</span><span>{{ case.badge }}</span></div>
-      <h3 class="spread__en">{{ case.slug|replace('-', ' ')|upper }}</h3>
-      <p class="spread__ja">{{ case.title }}</p>
-      <p class="spread__stand">{{ case.lead }}</p>
-      <p class="spread__body">{{ case.summary }}</p>
-      <div class="spread__figs">
-        {% for s in case.stats[:3] %}<div><b>{{ s.value }}<small>{{ s.unit }}</small></b><span>{{ s.label }}</span></div>{% endfor %}
-      </div>
-      <dl class="spread__meta"><dt>顧客</dt><dd>{{ case.client }}</dd><dt>期間</dt><dd>{{ case.period }}</dd></dl>
-    </div>
-    <div data-part="r">
-      <figure class="spread__fig">
-        {% if shot %}
-        <img src="{{ url_for('static', filename='images/screens/' ~ shot.file) }}" alt="{{ shot.alt }}" decoding="async">
-        {% else %}
-        <img src="{{ url_for('static', filename='images/diagrams/' ~ case.diagram) }}" alt="{{ case.diagram_alt }}" decoding="async">
-        {% endif %}
-      </figure>
-      <p class="spread__cap"><span><i>Fig. {{ loop.index }}</i>{% if shot %}{{ shot.label or '実際の画面（ダミーデータで撮影）' }}{% else %}構成図{% endif %}</span><span>{{ case.slug|replace('-', ' ')|upper }}</span></p>
-      <a class="spread__read" href="{{ url_for('work_detail', slug=case.slug) }}">詳細を読む</a>
-    </div>
-  </template>
-  {% endfor %}
-
-  <div class="issue-view" data-issue-view hidden>
-    <div class="issue-view__shade" data-issue-close></div>
-    <div class="spread" role="dialog" aria-modal="true" aria-label="実績の見開き">
-      <div class="spread__leaf spread__leaf--l"><div class="spread__page" data-leaf="l"></div><span class="spread__folio" data-folio="l"></span></div>
-      <div class="spread__leaf spread__leaf--r"><div class="spread__page" data-leaf="r"></div><span class="spread__folio" data-folio="r"></span></div>
-    </div>
-    <button type="button" class="issue-view__close" data-issue-close>CLOSE</button>
-    <div class="issue-view__ctrl">
-      <button type="button" data-issue-step="-1">PREV ISSUE</button>
-      <span data-issue-count></span>
-      <button type="button" data-issue-step="1">NEXT ISSUE</button>
+      <dl class="facts">
+        {% for h in highlights %}
+        <div class="facts__item rise">
+          <dt class="facts__label">{{ h.label }}</dt>
+          <dd class="facts__value">{{ h.value }}{% if h.unit %}<small>{{ h.unit }}</small>{% endif %}</dd>
+          <dd class="facts__note">{{ h.note }}</dd>
+        </div>
+        {% endfor %}
+      </dl>
     </div>
   </div>
 </section>
 
 
-<!-- ========== 継続導入 ========== -->
-<section class="cont">
-  <div class="shell cont__grid">
-    <div>
-      <h2 class="cont__title">{{ continuous.heading }}</h2>
-      <p class="cont__body">{{ continuous.body }}</p>
-    </div>
-    <ul class="ledger rise">
-      {% for s in continuous.systems %}
-      <li>
-        <span class="ledger__name">
-          {% if s.slug %}<a href="{{ url_for('work_detail', slug=s.slug) }}">{{ s.name }}</a>
-          {% else %}{{ s.name }}{% endif %}
-        </span>
-        <span class="ledger__status{% if '本番稼働' in s.status %} is-live{% endif %}">{{ s.status }}</span>
-      </li>
-      {% endfor %}
-    </ul>
-  </div>
-
-  {% if continuous.screen %}
-  <figure class="cont__shot rise">
-    <div class="figure-frame__scroll">
-      <img src="{{ url_for('static', filename='images/screens/' ~ continuous.screen.file) }}"
-           alt="{{ continuous.screen.alt }}" loading="lazy">
-    </div>
-    <figcaption>{{ continuous.screen.caption }}</figcaption>
-  </figure>
-  {% endif %}
-</section>
-
-
-<!-- ========== サービス・料金 ========== -->
+<!-- ========== できること（左が流れ、右の立体図は画面に留まる） ========== -->
+{% set svc_items = services + [care] %}
 <section class="svc" id="services">
   <div class="shell">
-    <h2 class="head head--xl" data-split>SERVICES<small>できることと、料金の目安</small></h2>
-    <p class="svc__intro">
-      小さく試してから広げる進め方を基本にしています。いきなり本開発ではなく、
-      まず動くものを作って判断していただけます。
-    </p>
+    <div class="sec-head sec-head--split">
+      <div>
+        <p class="kicker">できること</p>
+        <h2 class="sec-title">4つのご依頼を、<br class="sp-only">同じ進め方で。</h2>
+      </div>
+      <p class="sec-lead">
+        小さく試してから広げる進め方を基本にしています。いきなり本開発ではなく、まず動くものを作って判断していただけます。
+      </p>
+    </div>
 
-    {# 2列の千鳥。左列に奇数番、右列に偶数番を置き、右列だけ下げて段差をつける #}
-    <div class="svc__cards">
-      {% for col in [services[0::2], services[1::2]] %}
-      <div class="svc__col{% if loop.index == 2 %} svc__col--low{% endif %}">
-        {% for s in col %}
-        {% set num = services.index(s) + 1 %}
-        {# order は1列表示のとき列の枠を外して番号順に並べ直すため #}
-        <article class="scard rise" style="order: {{ num }}">
-          <div class="scard__media{% if not service_images[s.key] %} scard__media--blank{% endif %}">
-            {% if service_images[s.key] %}
-            <img src="{{ url_for('static', filename=s.image) }}" alt="{{ s.image_alt }}" loading="lazy" decoding="async">
-            {% else %}
-            {# 写真が届くまでの仮の図柄。番号だけを大きく置く #}
-            <span class="scard__ph" aria-hidden="true">{{ '%02d'|format(num) }}</span>
-            {% endif %}
+    <div class="svc__grid" data-svc>
+      <div class="svc__list">
+        {% for s in svc_items %}
+        <article class="svc__item" id="svc-{{ s.key }}" data-svc-item="{{ loop.index0 }}">
+          <p class="svc__num">{{ '%02d'|format(loop.index) }}<span>{{ s.en|join(' ') }}</span></p>
+          <h3 class="svc__name">{{ s.name }}</h3>
+          <p class="svc__lead">{{ s.lead }}</p>
+
+          {% if s.key == 'care' %}
+          <ul class="svc__rows svc__rows--price">
+            {% for extra in [free_consult, support] %}
+            <li>
+              <span class="svc__rn">{{ '%02d'|format(loop.index) }}</span>
+              <span class="svc__rt"><b>{{ extra.name }}<em>{{ extra.price }}</em></b>{{ extra.lead }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+          {% else %}
+          <ul class="svc__rows">
+            {% for item in s['items'] %}
+            <li><span class="svc__rn">{{ '%02d'|format(loop.index) }}</span><span class="svc__rt">{{ item }}</span></li>
+            {% endfor %}
+          </ul>
+          <div class="svc__foot">
+            <p class="svc__price"><small>目安</small>{{ s.price }}</p>
+            <p class="svc__eg">
+              <b>実績例</b>
+              {% if s.example_slug %}
+              <a class="tlink" href="{{ url_for('work_detail', slug=s.example_slug) }}">{{ s.example }}{{ ic.arrow() }}</a>
+              {% else %}
+              <span>{{ s.example }}</span>
+              {% endif %}
+            </p>
           </div>
-          <div class="scard__body">
-            <p class="scard__name">{{ s.name }}</p>
-            <h3 class="scard__en">{% for line in s.en %}<span>{{ line }}</span>{% endfor %}</h3>
-            <p class="scard__lead">{{ s.lead }}</p>
-            <ul class="scard__items">
-              {% for item in s['items'] %}<li>{{ item }}</li>{% endfor %}
-            </ul>
-            <div class="scard__foot">
-              <p class="scard__price"><small>目安</small>{{ s.price }}</p>
-              <p class="scard__eg"><b>実績例</b>{{ s.example }}</p>
-            </div>
-          </div>
+          {% endif %}
         </article>
         {% endfor %}
       </div>
-      {% endfor %}
-    </div>
 
-    <div class="svc__rows">
-      {% for extra in [free_consult, support] %}
-      <div class="svc__row svc__row--extra rise">
-        <h3 class="svc__name">{{ extra.name }}</h3>
-        <p class="svc__price">{{ extra.price }}</p>
-        <div class="svc__detail"><p class="svc__lead">{{ extra.lead }}</p></div>
+      {#
+        右の立体図。台の上に4枚の板、その上に看板の板が浮く。いま読んでいる項目の板だけが浮き上がり、白地にティールの番号と絵柄に変わる（script.js が data-active を進める）。立体は CSS の 3D 変形。板の厚みは同じ形を少しずつ下へずらして重ねて出す（.slab__l）
+      #}
+      <div class="svc__visual" aria-hidden="true">
+        <div class="iso" data-iso data-active="0">
+          <div class="iso__world">
+            <div class="slab iso__base">
+              {% for i in range(7) %}<i class="slab__l" style="--i: {{ i }}"></i>{% endfor %}
+              <div class="slab__top iso__deck">
+                {% for s in svc_items %}<span class="iso__slot" style="--x: {{ 40 + (loop.index0 % 2) * 220 }}px; --y: {{ 36 + (loop.index0 // 2) * 142 }}px"></span>{% endfor %}
+              </div>
+            </div>
+
+            {% for s in svc_items %}
+            <span class="iso__shade" data-shade="{{ loop.index0 }}" style="--x: {{ 40 + (loop.index0 % 2) * 220 }}px; --y: {{ 36 + (loop.index0 // 2) * 142 }}px"></span>
+            {% endfor %}
+
+            {% for s in svc_items %}
+            <div class="slab iso__tile" data-tile="{{ loop.index0 }}" style="--x: {{ 40 + (loop.index0 % 2) * 220 }}px; --y: {{ 36 + (loop.index0 // 2) * 142 }}px">
+              {% for i in range(5) %}<i class="slab__l" style="--i: {{ i }}"></i>{% endfor %}
+              <div class="slab__top iso__face">
+                <span class="iso__no">{{ '%02d'|format(loop.index) }}</span>
+                {{ ic.svc_icon(s.icon) }}
+                <span class="iso__label">{% for line in s.tile %}<span>{{ line }}</span>{% endfor %}</span>
+              </div>
+            </div>
+            {% endfor %}
+
+            <div class="slab iso__plate">
+              {% for i in range(7) %}<i class="slab__l" style="--i: {{ i }}"></i>{% endfor %}
+              <div class="slab__top iso__sign"><b>TEGG</b><span>ENGINEERING</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="svc__bars">
+          {% for s in svc_items %}<span data-bar="{{ loop.index0 }}"></span>{% endfor %}
+        </div>
       </div>
-      {% endfor %}
     </div>
 
     <p class="fineprint">{{ price_note }}</p>
@@ -297,7 +233,11 @@
 <!-- ========== 進め方 ========== -->
 <section class="proc" id="process">
   <div class="shell">
-    <h2 class="head" data-split>PROCESS<small>進め方 — 仕様書の文字ではなく、動くもので認識を合わせます</small></h2>
+    <div class="sec-head">
+      <p class="kicker">進め方</p>
+      <h2 class="sec-title">動くもので、認識を合わせる。</h2>
+      <p class="sec-lead">仕様書の文字ではなく、最初に動くものを作って判断していただきます。方向が違えば、その時点で作り直せます。</p>
+    </div>
 
     <ol class="steps">
       {% for step in process %}
@@ -309,6 +249,83 @@
       </li>
       {% endfor %}
     </ol>
+
+    <div class="proc__cta">
+      <a class="pill pill--fill pill--lg" href="#contact">無料で相談する<i class="dot-arrow">{{ ic.arrow() }}</i></a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== 実績（横送り） ========== -->
+<section class="works" id="works">
+  <div class="shell sec-head sec-head--split">
+    <div>
+      <p class="kicker">実績</p>
+      <h2 class="sec-title">製造業の現場で、<br class="sp-only">動いているもの。</h2>
+      <p class="sec-lead">
+        クライアント名は伏せ、業種と規模で表記しています。画面はどれも架空のデータを入れて撮ったもので、実案件のデータは写していません。
+      </p>
+    </div>
+    <div class="works__ctrl">
+      <button class="round" type="button" data-car-step="-1" aria-label="前の実績へ" aria-controls="workCards">{{ ic.prev() }}</button>
+      <button class="round" type="button" data-car-step="1" aria-label="次の実績へ" aria-controls="workCards">{{ ic.next() }}</button>
+      <a class="pill pill--line" href="{{ url_for('works_index') }}">すべての実績（{{ works_total }}件）<i class="dot-arrow">{{ ic.arrow() }}</i></a>
+    </div>
+  </div>
+
+  <ul class="car" id="workCards" data-car aria-label="詳細を書いた実績{{ featured|length }}件">
+    {% for case in featured %}
+    {% set shot = case.screens[0] if case.screens else none %}
+    {% set stat = case.stats[0] %}
+    {% set badge = case.badge or case.status %}
+    <li class="car__item">
+      <a class="wcard" href="{{ url_for('work_detail', slug=case.slug) }}">
+        <span class="wcard__pic{% if not shot %} wcard__pic--diagram{% endif %}">
+          {% if shot %}
+          <img src="{{ url_for('static', filename='images/screens/' ~ shot.file) }}" alt="{{ shot.alt }}" loading="lazy" decoding="async">
+          {% else %}
+          <img src="{{ url_for('static', filename='images/diagrams/' ~ case.diagram) }}" alt="{{ case.diagram_alt }}" loading="lazy" decoding="async">
+          {% endif %}
+        </span>
+        <span class="wcard__body">
+          <span class="wcard__meta">
+            <span class="badge{% if '稼働' in badge or '納品' in badge or '公開' in badge %} badge--live{% endif %}">{{ badge }}</span>
+            <span class="wcard__no">No.{{ '%02d'|format(loop.index) }}</span>
+          </span>
+          <span class="wcard__title">{{ case.title }}</span>
+          <span class="wcard__lead">{{ case.lead }}</span>
+          <span class="wcard__stat"><b>{{ stat.value }}<small>{{ stat.unit }}</small></b><span>{{ stat.label }}</span></span>
+        </span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+
+  {# 継続導入。同じ1社に入れてきた5システムの台帳 #}
+  <div class="shell cont">
+    <div>
+      <h3 class="cont__title">{{ continuous.heading }}</h3>
+      <p class="cont__body">{{ continuous.body }}</p>
+    </div>
+    <ul class="ledger rise">
+      {% for s in continuous.systems %}
+      <li>
+        {% if s.slug %}
+        <a class="ledger__row" href="{{ url_for('work_detail', slug=s.slug) }}">
+          <span class="ledger__name">{{ s.name }}</span>
+          <span class="ledger__status{% if '本番稼働' in s.status %} is-live{% endif %}">{{ s.status }}</span>
+          {{ ic.arrow() }}
+        </a>
+        {% else %}
+        <span class="ledger__row">
+          <span class="ledger__name">{{ s.name }}</span>
+          <span class="ledger__status">{{ s.status }}</span>
+        </span>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
   </div>
 </section>
 
@@ -316,103 +333,120 @@
 <!-- ========== 選ばれる理由 ========== -->
 <section class="why" id="strengths">
   <div class="shell">
-    <h2 class="head" data-split>REASONS<small>依頼先として選ばれる理由</small></h2>
-
-    <div class="reasons">
+    <div class="sec-head">
+      <p class="kicker">選ばれる理由</p>
+      <h2 class="sec-title">作って終わりにしない、3つの理由。</h2>
+    </div>
+    <div class="why__cards">
       {% for r in strengths %}
-      <div class="reason rise">
-        <h3 class="reason__title">{{ r.title }}</h3>
-        <div>
-          <p class="reason__body">{{ r.body }}</p>
-          <p class="reason__proof">{{ r.proof }}</p>
-        </div>
-      </div>
+      <article class="why__card rise">
+        <span class="why__n">{{ r.number }}</span>
+        <h3 class="why__title">{{ r.title }}</h3>
+        <p class="why__body">{{ r.body }}</p>
+        <p class="why__proof">{{ r.proof }}</p>
+      </article>
       {% endfor %}
     </div>
   </div>
 </section>
 
 
-{# ========== 写真の帯（static/images/gallery に写真を置いたときだけ出る） ========== #}
-{% if gallery %}
-<div class="gallery" aria-hidden="true">
-  {% for src in gallery %}
-  <div class="gallery__item"><img src="{{ url_for('static', filename=src) }}" alt="現場のイメージ写真 {{ loop.index }}" loading="lazy"></div>
-  {% endfor %}
-</div>
+<!-- ========== 公開デモ（カードが重なっていく） ========== -->
+{% set demos = featured|selectattr('category', 'equalto', 'demo')|list %}
+{% if demos %}
+<section class="demos" id="demos">
+  <div class="shell">
+    <div class="sec-head">
+      <p class="kicker">公開デモ</p>
+      <h2 class="sec-title">触れる形で、置いてあります。</h2>
+      <p class="sec-lead">架空のデータを入れて公開している作品です。説明を読むより、触っていただくほうが早く伝わります。</p>
+    </div>
+
+    <div class="demos__stack">
+      {% for d in demos %}
+      {% set shot = d.screens[0] if d.screens else none %}
+      <article class="demo" style="--i: {{ loop.index0 }}">
+        <div class="demo__text">
+          <p class="demo__en">{{ d.slug|replace('-', ' ')|upper }}</p>
+          <h3 class="demo__title">{{ d.title|replace('（公開デモ）', '') }}</h3>
+          <p class="demo__lead">{{ d.lead }}</p>
+          <p class="demo__sum">{{ d.summary }}</p>
+          <div class="demo__actions">
+            <a class="pill pill--fill" href="{{ d.demo_url }}" target="_blank" rel="noopener noreferrer">{{ d.demo_label or '公開デモを開く' }}<i class="dot-arrow">{{ ic.ext() }}</i></a>
+            <a class="tlink" href="{{ url_for('work_detail', slug=d.slug) }}">作り方を読む{{ ic.arrow() }}</a>
+          </div>
+        </div>
+        {% if shot %}
+        <figure class="demo__shot">
+          <span class="demo__chrome" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="{{ url_for('static', filename='images/screens/' ~ shot.file) }}" alt="{{ shot.alt }}" loading="lazy" decoding="async">
+        </figure>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
 {% endif %}
 
 
 <!-- ========== プロフィール ========== -->
-<section class="prof" id="profile" data-zone="black">
-  <div class="shell prof__grid">
-    <h2 class="head" data-split>PROFILE</h2>
-
-    <div class="prof__side">
-      <img class="prof__photo"
-           src="{{ url_for('static', filename=profile_data.photo) }}"
-           alt="{{ profile_data.photo_alt }}" width="300" height="375">
-      <ul class="prof__links">
-        {% for link in profile_data.links %}
-        <li><a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}<small>{{ link.note }}</small></a></li>
-        {% endfor %}
-      </ul>
-    </div>
-
-    <div class="prof__text">
-      <h3 class="prof__name">{{ profile_data.name }}<span>{{ profile_data.role }}</span></h3>
-      <p class="prof__headline">{{ profile_data.headline }}</p>
-      {% for para in profile_data.story %}<p>{{ para }}</p>{% endfor %}
-
-      <dl class="prof__table">
-        {% for c in profile_data.career %}
-        <div><dt>{{ c.period }}</dt><dd>{{ c.title }}<small>{{ c.note }}</small></dd></div>
-        {% endfor %}
-      </dl>
-
-      <dl class="prof__table">
-        {% for d in profile_data.details %}
-        <div><dt>{{ d.label }}</dt><dd>{{ d.value }}</dd></div>
-        {% endfor %}
-      </dl>
-
-      <a class="more" href="#contact">
-        <span class="more__label">CONTACT</span>{% include '_partials/play_icon.html' %}
-      </a>
-    </div>
-  </div>
-</section>
-
-
-<!-- ========== 技術スタック ========== -->
-<section class="stack" id="tech" data-zone="black">
+<section class="prof" id="profile">
   <div class="shell">
-    <h2 class="visually-hidden">使っている技術</h2>
-    <p class="stack__note">実際の案件で使ったものだけを載せています。</p>
-    <div class="stack__cols">
-      {% for group in tech_stack %}
-      <div class="stack__col rise">
-        <h3 class="stack__group">{{ group.group }}</h3>
-        <ul>
-          {% for item in group['items'] %}<li>{{ item }}</li>{% endfor %}
+    <div class="prof__panel">
+      <div class="prof__main">
+        <p class="prof__label">PROFILE</p>
+        <h2 class="prof__headline">{{ profile_data.headline }}</h2>
+        <p class="prof__name">{{ profile_data.name }}<span>{{ profile_data.role }}</span></p>
+        <div class="prof__story">
+          {% for para in profile_data.story %}<p>{{ para }}</p>{% endfor %}
+        </div>
+        <ul class="prof__links">
+          {% for link in profile_data.links %}
+          <li><a class="pill pill--ghost" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}<small>{{ link.note }}</small>{{ ic.ext() }}</a></li>
+          {% endfor %}
         </ul>
       </div>
-      {% endfor %}
+
+      <div class="prof__side">
+        <img class="prof__photo"
+             src="{{ url_for('static', filename=profile_data.photo) }}"
+             alt="{{ profile_data.photo_alt }}" width="300" height="375" loading="lazy">
+        <dl class="prof__table">
+          {% for c in profile_data.career %}
+          <div><dt>{{ c.period }}</dt><dd>{{ c.title }}<small>{{ c.note }}</small></dd></div>
+          {% endfor %}
+        </dl>
+        <dl class="prof__table">
+          {% for d in profile_data.details %}
+          <div><dt>{{ d.label }}</dt><dd>{{ d.value }}</dd></div>
+          {% endfor %}
+        </dl>
+      </div>
     </div>
   </div>
 </section>
 
 
-<!-- ========== FAQ ========== -->
+<!-- ========== よくある質問 ========== -->
 <section class="faqs" id="faq">
   <div class="shell faqs__grid">
-    <h2 class="head" data-split>FAQ<small>よくある質問</small></h2>
+    <div class="faqs__side">
+      <p class="kicker">よくある質問</p>
+      <h2 class="sec-title">ご相談の前に。</h2>
+      <a class="faqs__card" href="#contact">
+        <span class="faqs__card-k">{{ free_consult.name }}</span>
+        <span class="faqs__card-v">{{ free_consult.price }}</span>
+        <span class="faqs__card-d">何を作るべきかが決まっていない段階でも構いません。作らずに済む方法があれば、それもお伝えします。</span>
+        <span class="faqs__card-go">無料で相談する<i class="dot-arrow">{{ ic.arrow() }}</i></span>
+      </a>
+    </div>
 
     <div class="faq">
       {% for item in faq %}
       <div class="faq__item">
         <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a-{{ loop.index }}">
-          {{ item.q }}
+          <span class="faq__qq" aria-hidden="true">Q</span>{{ item.q }}
           <span class="faq__mark" aria-hidden="true"></span>
         </button>
         <div class="faq__a" id="faq-a-{{ loop.index }}" role="region">
@@ -426,9 +460,13 @@
 
 
 <!-- ========== お問い合わせ ========== -->
-<section class="contact" id="contact" data-zone="black">
+<section class="contact" id="contact">
   <div class="shell">
-    <h2 class="head head--xl" data-split>CONTACT<small>お問い合わせ — 2営業日以内に返信します。内容が固まっていない段階でも構いません</small></h2>
+    <div class="sec-head">
+      <p class="kicker">お問い合わせ</p>
+      <h2 class="sec-title">まず、いま困っていることを聞かせてください。</h2>
+      <p class="sec-lead">2営業日以内に返信します。内容が固まっていない段階でも構いません。</p>
+    </div>
 
     <div class="contact__grid">
       <form class="form" id="contactForm" novalidate>
@@ -470,8 +508,8 @@
             placeholder="例: 社内の図面を探すのに時間がかかっている。何ができるか相談したい。"></textarea>
         </div>
 
-        <button class="more more--button form__submit" type="submit" id="contactSubmit">
-          <span class="more__label" data-label>送信する</span>{% include '_partials/play_icon.html' %}
+        <button class="pill pill--fill pill--lg form__submit" type="submit" id="contactSubmit">
+          <span data-label>送信する</span><i class="dot-arrow">{{ ic.arrow() }}</i>
         </button>
         <p class="form__msg" id="formMessage" role="status" aria-live="polite"></p>
       </form>
@@ -482,7 +520,7 @@
           <div><dt>初回ヒアリング</dt><dd>無料・オンライン（30〜60分）</dd></div>
           <div><dt>対応形式</dt><dd>フルリモート。打ち合わせはオンラインで行います</dd></div>
           <div><dt>主な対象</dt><dd>従業員100名未満の企業。個人事業の方もご相談ください</dd></div>
-          <div><dt>クラウドワークス経由</dt><dd><a href="https://crowdworks.jp/public/employees/6719291" target="_blank" rel="noopener noreferrer">プロフィールから直接依頼</a>も受け付けています</dd></div>
+          <div><dt>クラウドワークス経由</dt><dd><a class="tlink" href="https://crowdworks.jp/public/employees/6719291" target="_blank" rel="noopener noreferrer">プロフィールから直接依頼{{ ic.ext() }}</a>も受け付けています</dd></div>
         </dl>
       </aside>
     </div>
