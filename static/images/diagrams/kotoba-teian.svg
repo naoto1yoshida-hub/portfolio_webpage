@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="ことばで選ぶ商品提案の流れ図">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#78859a"/>
+    </marker>
+    <style>
+      .jp { font-family: 'Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif; }
+      .mn { font-family: 'SFMono-Regular',Consolas,'Courier New',monospace; }
+      .box { fill:#fff; stroke:#0d1b2e; stroke-width:1.6; }
+      .box-a { fill:#fff; stroke:#bc3b1e; stroke-width:2.2; }
+      .lbl { font-size:20px; letter-spacing:.14em; fill:#78859a; }
+      .ttl { font-size:27px; font-weight:700; fill:#0d1b2e; }
+      .sub { font-size:18px; fill:#465468; }
+      .arw { stroke:#78859a; stroke-width:1.6; fill:none; marker-end:url(#ar); }
+    </style>
+  </defs>
+
+  <text class="mn lbl" x="50" y="80">FLOW — 要望のことばから、根拠つきの3件まで</text>
+  <line x1="50" y1="98" x2="1150" y2="98" stroke="#d7dde4"/>
+
+  <rect class="box" x="50" y="130" width="250" height="176" rx="3"/>
+  <text class="mn lbl" x="72" y="164" style="font-size:18px">01</text>
+  <text class="jp ttl" x="72" y="204">要望を読む</text>
+  <text class="jp sub" x="72" y="240">予算の書き方を拾う</text>
+  <text class="jp sub" x="72" y="268">決まり文句は外す</text>
+  <path class="arw" d="M302 218 L326 218"/>
+
+  <rect class="box-a" x="330" y="130" width="250" height="176" rx="3"/>
+  <text class="mn lbl" x="352" y="164" style="font-size:18px; fill:#bc3b1e">02 商品 33件</text>
+  <text class="jp ttl" x="352" y="204">重なりを探す</text>
+  <text class="jp sub" x="352" y="240">商品名・カテゴリ・</text>
+  <text class="jp sub" x="352" y="268">おすすめ対象・説明</text>
+  <path class="arw" d="M582 218 L606 218"/>
+
+  <rect class="box-a" x="610" y="130" width="250" height="176" rx="3"/>
+  <text class="mn lbl" x="632" y="164" style="font-size:18px; fill:#bc3b1e">03 BM25</text>
+  <text class="jp ttl" x="632" y="204">順位を付ける</text>
+  <text class="jp sub" x="632" y="240">珍しい言葉で合うほど</text>
+  <text class="jp sub" x="632" y="268">上の順位になる</text>
+  <path class="arw" d="M862 218 L886 218"/>
+
+  <rect class="box" x="890" y="130" width="260" height="176" rx="3"/>
+  <text class="mn lbl" x="912" y="164" style="font-size:18px">04</text>
+  <text class="jp ttl" x="912" y="204">3件を並べる</text>
+  <text class="jp sub" x="912" y="240">重なった言葉に印</text>
+  <text class="jp sub" x="912" y="268">価格と在庫も同じ位置</text>
+
+  <text class="mn lbl" x="50" y="386">RULE — 順位の理由は、画面で印を付けた言葉だけ</text>
+  <line x1="50" y1="404" x2="1150" y2="404" stroke="#d7dde4"/>
+
+  <rect class="box" x="50" y="436" width="330" height="150" rx="3"/>
+  <text class="mn lbl" x="72" y="470" style="font-size:18px">辞書</text>
+  <text class="jp ttl" x="72" y="510" style="font-size:24px">言い換えは20組だけ</text>
+  <text class="jp sub" x="72" y="546">「椅子」と「チェア」は点線の印</text>
+
+  <rect class="box" x="430" y="436" width="330" height="150" rx="3"/>
+  <text class="mn lbl" x="452" y="470" style="font-size:18px">0件のとき</text>
+  <text class="jp ttl" x="452" y="510" style="font-size:24px">理由を分けて伝える</text>
+  <text class="jp sub" x="452" y="546">言葉が合わない／条件で外れた</text>
+
+  <rect class="box-a" x="810" y="436" width="340" height="150" rx="3"/>
+  <text class="mn lbl" x="832" y="470" style="font-size:18px; fill:#bc3b1e">公開デモ</text>
+  <text class="jp ttl" x="832" y="510" style="font-size:24px">「なぜこれか」の文</text>
+  <text class="jp sub" x="832" y="546">決まった型で組み立て（AIなし）</text>
+</svg>

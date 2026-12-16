@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="コーポレートサイトの見本の構成図">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#78859a"/>
+    </marker>
+    <style>
+      .jp { font-family: 'Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif; }
+      .mn { font-family: 'SFMono-Regular',Consolas,'Courier New',monospace; }
+      .box { fill:#fff; stroke:#0d1b2e; stroke-width:1.6; }
+      .box-a { fill:#fff; stroke:#bc3b1e; stroke-width:2.2; }
+      .lbl { font-size:20px; letter-spacing:.14em; fill:#78859a; }
+      .ttl { font-size:27px; font-weight:700; fill:#0d1b2e; }
+      .sub { font-size:18px; fill:#465468; }
+      .arw { stroke:#78859a; stroke-width:1.6; fill:none; marker-end:url(#ar); }
+    </style>
+  </defs>
+
+  <text class="mn lbl" x="50" y="80">SITE MAP — トップから、資料請求・ご相談まで</text>
+  <line x1="50" y1="98" x2="1150" y2="98" stroke="#d7dde4"/>
+
+  <rect class="box" x="50" y="130" width="250" height="176" rx="3"/>
+  <text class="mn lbl" x="72" y="164" style="font-size:18px">01</text>
+  <text class="jp ttl" x="72" y="204">トップ</text>
+  <text class="jp sub" x="72" y="240">全画面の写真と</text>
+  <text class="jp sub" x="72" y="268">左右交互に並ぶ実績</text>
+  <path class="arw" d="M302 218 L326 218"/>
+
+  <rect class="box" x="330" y="130" width="250" height="176" rx="3"/>
+  <text class="mn lbl" x="352" y="164" style="font-size:18px">02 一覧＋詳細5件</text>
+  <text class="jp ttl" x="352" y="204">実績</text>
+  <text class="jp sub" x="352" y="240">用途で絞り込み</text>
+  <text class="jp sub" x="352" y="268">断面のスケッチつき</text>
+  <path class="arw" d="M582 218 L606 218"/>
+
+  <rect class="box" x="610" y="130" width="250" height="176" rx="3"/>
+  <text class="mn lbl" x="632" y="164" style="font-size:18px">03</text>
+  <text class="jp ttl" x="632" y="204">読みもの・拠点</text>
+  <text class="jp sub" x="632" y="240">ジャーナル 6件</text>
+  <text class="jp sub" x="632" y="268">ショールーム 2拠点</text>
+  <path class="arw" d="M862 218 L886 218"/>
+
+  <rect class="box-a" x="890" y="130" width="260" height="176" rx="3"/>
+  <text class="mn lbl" x="912" y="164" style="font-size:18px; fill:#bc3b1e">04 3段階</text>
+  <text class="jp ttl" x="912" y="204">ご相談フォーム</text>
+  <text class="jp sub" x="912" y="240">資料請求・見学・応募</text>
+  <text class="jp sub" x="912" y="268">用件を選んで入力</text>
+
+  <text class="mn lbl" x="50" y="386">FORM — 見本のため、入力した内容は送信・保存しない</text>
+  <line x1="50" y1="404" x2="1150" y2="404" stroke="#d7dde4"/>
+
+  <rect class="box" x="50" y="436" width="330" height="150" rx="3"/>
+  <text class="mn lbl" x="72" y="470" style="font-size:18px">A</text>
+  <text class="jp ttl" x="72" y="510" style="font-size:24px">入力</text>
+  <text class="jp sub" x="72" y="546">用件・お名前・ご住所など</text>
+  <path class="arw" d="M382 511 L426 511"/>
+
+  <rect class="box" x="430" y="436" width="330" height="150" rx="3"/>
+  <text class="mn lbl" x="452" y="470" style="font-size:18px">B</text>
+  <text class="jp ttl" x="452" y="510" style="font-size:24px">確認</text>
+  <text class="jp sub" x="452" y="546">入れた内容を見直す</text>
+  <path class="arw" d="M762 511 L806 511"/>
+
+  <rect class="box" x="810" y="436" width="340" height="150" rx="3"/>
+  <text class="mn lbl" x="832" y="470" style="font-size:18px">C</text>
+  <text class="jp ttl" x="832" y="510" style="font-size:24px">完了</text>
+  <text class="jp sub" x="832" y="546">流れだけを最後まで見せる</text>
+</svg>

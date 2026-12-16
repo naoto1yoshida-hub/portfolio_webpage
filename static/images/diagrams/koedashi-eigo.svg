@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="こえだし英語の流れ図">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#78859a"/>
+    </marker>
+    <style>
+      .jp { font-family: 'Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif; }
+      .mn { font-family: 'SFMono-Regular',Consolas,'Courier New',monospace; }
+      .box { fill:#fff; stroke:#0d1b2e; stroke-width:1.6; }
+      .box-a { fill:#fff; stroke:#bc3b1e; stroke-width:2.2; }
+      .lbl { font-size:20px; letter-spacing:.14em; fill:#78859a; }
+      .ttl { font-size:27px; font-weight:700; fill:#0d1b2e; }
+      .sub { font-size:18px; fill:#465468; }
+      .arw { stroke:#78859a; stroke-width:1.6; fill:none; marker-end:url(#ar); }
+    </style>
+  </defs>
+
+  <text class="mn lbl" x="50" y="80">FLOW — 聞く・答える・単語ごとに採点・復習</text>
+  <line x1="50" y1="98" x2="1150" y2="98" stroke="#d7dde4"/>
+
+  <rect class="box" x="50" y="130" width="250" height="176" rx="3"/>
+  <text class="mn lbl" x="72" y="164" style="font-size:18px">01 読み上げ</text>
+  <text class="jp ttl" x="72" y="204">英文を聞く</text>
+  <text class="jp sub" x="72" y="240">レベルで文の長さと</text>
+  <text class="jp sub" x="72" y="268">速さが変わる</text>
+  <path class="arw" d="M302 218 L326 218"/>
+
+  <rect class="box-a" x="330" y="130" width="250" height="176" rx="3"/>
+  <text class="mn lbl" x="352" y="164" style="font-size:18px; fill:#bc3b1e">02 入力</text>
+  <text class="jp ttl" x="352" y="204">声かキーボード</text>
+  <text class="jp sub" x="352" y="240">聞き取りが使えないと</text>
+  <text class="jp sub" x="352" y="268">入力に切り替わる</text>
+  <path class="arw" d="M582 218 L606 218"/>
+
+  <rect class="box-a" x="610" y="130" width="250" height="176" rx="3"/>
+  <text class="mn lbl" x="632" y="164" style="font-size:18px; fill:#bc3b1e">03 PURE FUNCTION</text>
+  <text class="jp ttl" x="632" y="204">単語ごとに採点</text>
+  <text class="jp sub" x="632" y="240">正解・抜け・余分・</text>
+  <text class="jp sub" x="632" y="268">言い換えに分ける</text>
+  <path class="arw" d="M862 218 L886 218"/>
+
+  <rect class="box" x="890" y="130" width="260" height="176" rx="3"/>
+  <text class="mn lbl" x="912" y="164" style="font-size:18px">04</text>
+  <text class="jp ttl" x="912" y="204">記録と復習</text>
+  <text class="jp sub" x="912" y="240">端末の中だけに保存</text>
+  <text class="jp sub" x="912" y="268">80%未満の文を先に出す</text>
+
+  <text class="mn lbl" x="50" y="386">PRACTICE — 3つの練習</text>
+  <line x1="50" y1="404" x2="1150" y2="404" stroke="#d7dde4"/>
+
+  <rect class="box" x="50" y="436" width="330" height="150" rx="3"/>
+  <text class="mn lbl" x="72" y="470" style="font-size:18px">聞いて、声に出す</text>
+  <text class="jp ttl" x="72" y="510" style="font-size:24px">シャドーイング</text>
+  <text class="jp sub" x="72" y="546">同じ文を声に出して確かめる</text>
+
+  <rect class="box" x="430" y="436" width="330" height="150" rx="3"/>
+  <text class="mn lbl" x="452" y="470" style="font-size:18px">聞いて、書き取る</text>
+  <text class="jp ttl" x="452" y="510" style="font-size:24px">ディクテーション</text>
+  <text class="jp sub" x="452" y="546">音声だけを聞いて書き取る</text>
+
+  <rect class="box-a" x="810" y="436" width="340" height="150" rx="3"/>
+  <text class="mn lbl" x="832" y="470" style="font-size:18px; fill:#bc3b1e">場面で、やり取りする</text>
+  <text class="jp ttl" x="832" y="510" style="font-size:24px">英会話</text>
+  <text class="jp sub" x="832" y="546">公開デモは用意した台本で進む</text>
+</svg>
