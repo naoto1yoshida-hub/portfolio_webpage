@@ -614,6 +614,11 @@ main { flex: 1 0 auto; position: relative; z-index: 1; overflow-x: clip; }
   max-height: 820px;
   overflow: hidden;
   background: var(--panel);
+  /* 中の立体（30枚あまりの層）を面ごと1枚にまとめて動かす。
+     これが無いと、スマホでは留まる面と立体の層の位置合わせがスクロール中にずれ、図ががたつく */
+  isolation: isolate;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 .svc__bars { position: absolute; left: 32px; bottom: 28px; display: flex; gap: 8px; }
 .svc__bars span { width: 34px; height: 3px; background: var(--line-2); transition: background-color 0.5s; }
@@ -1203,6 +1208,8 @@ a.ledger__row .ledger__name { color: var(--teal); }
   .svc__visual { order: -1; z-index: 2; top: var(--hdr-h); height: clamp(260px, 62vw, 420px); min-height: 0; margin: 0 calc(var(--gut) * -1); }
   .svc__item { min-height: 0; padding: 48px 0; }
   .svc__bars { left: var(--gut); bottom: 18px; }
+  /* 図が小さいので、板の厚みの重ねは3枚で足りる（1・4・最後を残す）。層を減らしてスクロールを軽くする */
+  .slab__l:not(:last-of-type):not(:nth-of-type(3n+1)) { display: none; }
 
   .why__cards { grid-template-columns: minmax(0, 1fr); }
   .demo { position: relative; top: auto; grid-template-columns: minmax(0, 1fr); min-height: 0; margin-bottom: 20px; }
